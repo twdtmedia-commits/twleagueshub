@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TW Leagues Hub — Season 31</title>
+  <meta name="description" content="Trench Wars Leagues Hub — TW Draft Tournament, Season 31 (30 Years). Sign up, news hub, media, and resources." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0b0e;
+      --panel:#111216;
+      --panel-2:#0f1114;
+      --text:#f5f5f7;
+      --muted:#b7bcc6;
+      --orange:#ff7a00;
+      --orange-700:#cc6100;
+      --yellow:#ffd34d;
+      --red:#ff3b3b;
+      --dim-red:#7a1f1f;
+      --green-dark:#0f2a1f;
+      --lane:#121319;
+      --border:rgba(255,255,255,0.08);
+      --shadow:0 10px 30px rgba(0,0,0,0.5);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;line-height:1.5}
+    a{color:var(--orange);text-decoration:none}
+    a:hover{color:var(--orange-700)}
+    .wrap{max-width:1200px;margin:0 auto;padding:16px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(11,11,14,0.8);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;gap:14px}
+    .grow{flex:1}
+    .sticker{
+      position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+      padding:10px 14px;border-radius:10px;background:linear-gradient(135deg,var(--dim-red),#4d1313);
+      box-shadow:var(--shadow);
+    }
+    .sticker .top{font:800 18px/1 Inter, sans-serif;letter-spacing:0.2px}
+    .sticker .bottom{
+      font-family:"Permanent Marker", cursive;font-size:14px;line-height:1;color:#fff;opacity:0.95;
+      transform:rotate(-8deg);margin-top:2px;background:#611717;padding:2px 6px;border-radius:6px
+    } /* Tournament stays diagonal; TW Draft remains straight */
+    nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0;align-items:center}
+    .pill{padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:var(--panel);font-weight:600}
+    .pill:hover{border-color:rgba(255,255,255,0.18)}
+    .disabled{cursor:default;opacity:0.7}
+    .soon{display:block;font-size:11px;color:var(--muted);font-style:italic;margin-top:2px}
+
+    /* Player tracker (desktop) */
+    .tracker{
+      position:fixed;right:16px;top:96px;width:280px;background:var(--panel);
+      border:1px solid var(--border);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);display:none;
+    }
+    .tracker h4{margin:0 0 6px 0;font-size:16px}
+    .tracker small{display:block;color:var(--muted);font-weight:800;margin-bottom:6px}
+    .names{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{padding:4px 8px;border:1px solid var(--border);border-radius:8px;background:var(--panel-2);font-size:12px}
+
+    /* MP3 player */
+    .player{margin-top:10px;border-top:1px solid var(--border);padding-top:10px}
+    .ticker{overflow:hidden;white-space:nowrap;border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--panel-2);font-size:13px}
+    .ticker span{display:inline-block;padding-left:100%;animation:scroll 14s linear infinite}
+    @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+    .playbtn{display:inline-block;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--orange);color:#111;font-weight:700}
+    .playbtn:hover{background:var(--orange-700)}
+
+    /* Hero */
+    .hero{margin-top:16px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+    .slides{position:relative;height:380px}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+    .slide.active{opacity:1}
+    .slide img{width:100%;height:100%;object-fit:cover}
+    .slide.placeholder{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#102b2b,#071a1a)}
+    .slide.placeholder h2{font:800 28px/1.2 Inter;margin:0;color:#c7f8ff}
+
+    .hero-body{padding:16px 16px 18px;border-top:1px solid var(--border);display:grid;gap:10px}
+    .headline{font-size:20px;font-weight:800}
+    .subheadline{color:var(--muted)}
+    .prize{font-weight:900;color:var(--red);font-size:20px}
+    .thanks{font-style:italic;color:var(--muted);font-size:14px}
+    .cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .btn{padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--panel-2);font-weight:700}
+    .btn.primary{background:var(--orange);color:#111;border-color:transparent}
+    .notice{color:var(--yellow);font-weight:800}
+    .countdown{font-family:Monaco, Menlo, Consolas, monospace;color:#b9ffb0;font-size:14px}
+
+    /* Lanes and cards */
+    .lane{background:var(--lane);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:16px}
+    .cards{display:grid;gap:12px}
+    .cards.cols-3{grid-template-columns:1fr;}
+    .cards.cols-4{grid-template-columns:1fr;}
+    @media(min-width:768px){.cards.cols-3{grid-template-columns:1fr 1.2fr 1fr}.cards.cols-4{grid-template-columns:repeat(4,1fr)}}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+    .card h3{margin:0 0 6px;font-size:16px}
+    .card .muted{color:var(--muted);font-style:italic}
+
+    /* Sections */
+    section{margin-top:16px}
+    .section-title{font-weight:800;margin:0 0 8px 0}
+    .divider{height:2px;background:linear-gradient(90deg,transparent,var(--dim-red),transparent);margin:12px 0;border-radius:999px}
+
+    /* Footer */
+    footer{margin:24px 0 60px;color:var(--muted);text-align:center}
+
+    @media(min-width:640px){.cards.cols-4{grid-template-columns:1fr 1fr}}
+    @media(min-width:768px){.slides{height:420px}.headline{font-size:22px}}
+    @media(min-width:1024px){.slides{height:440px}.headline{font-size:24px}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="sticker" aria-label="TW Draft Tournament">
+      <div class="top">TW Draft</div>
+      <div class="bottom">Tournament</div>
+    </div>
+
+    <nav class="grow">
+      <ul>
+        <li><a class="pill" href="#signup">Sign Up</a></li>
+        <li><span class="pill disabled">Season 31 / 30 Years</span></li>
+        <li><span class="pill disabled" style="display:flex;flex-direction:column;align-items:center;gap:2px">Format <span class="soon" style="margin-top:4px">Coming Soon!</span></span></li>
+        <li><span class="pill disabled" style="display:flex;flex-direction:column;align-items:center;gap:2px">Schedule <span class="soon" style="margin-top:4px">Coming Soon!</span></span></li>
+        <li><a class="pill" href="#media">Media</a></li>
+        <li><a class="pill" href="#community">Community</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Player tracker + MP3 (desktop fixed) -->
+<aside class="tracker" aria-label="Wanted Legend">
+  <h4>Wanted Legend!</h4>
+  <small>HALL OF FAMER</small>
+  <div class="names">
+    <span class="tag">Sika</span>
+    <span class="tag">Domi</span>
+    <span class="tag">Demonfaze</span>
+    <span class="tag">Blood</span>
+    <span class="tag">Children of Light</span>
+  </div>
+
+  <div class="player">
+    <div class="ticker"><span id="track-name">Your track title will scroll here…</span></div>
+    <a class="playbtn" id="play">▶ Play</a>
+    <audio id="audio" preload="none">
+      <source src="assets/audio/track.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+</aside>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="signup">
+    <div class="slides" id="slides">
+      <div class="slide active"><img src="assets/images/priitk-hero.png" alt="Priitk space chef sprinkling jerky beef" /></div>
+      <div class="slide"><img src="assets/images/power-vs-terrorist.png" alt="Power vs Terrorist — The Classic Clash" /></div>
+      <div class="slide placeholder"><h2>Third highlight coming soon…</h2></div>
+    </div>
+
+    <div class="hero-body">
+      <div class="headline">30-Year Anniversary — Subspace Continuum</div>
+      <div class="subheadline">The #1 zone in Subspace history returns yet again for another prized league, the biggest in its history.</div>
+      <div class="prize">Prize Pool: $5,000 — and counting!</div>
+      <div class="thanks">Thanks to Dad for the amazing contributions. $500 was also donated to one of our devs to re-create our pub with automated bots.</div>
+
+      <div class="cta-row">
+        <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScbm3QmHJCvsUrSTaj1yvOzAbmU7LYPCajq5iuuG-oOibEMxg/viewform" target="_blank" rel="noopener">Sign Up (Google Form)</a>
+        <a class="btn" href="https://drive.google.com/file/d/11Yj4lAkayHpbawB6i1f_RNJ2fiaDasph/view?usp=drive_link" target="_blank" rel="noopener">Live Sign-Ups Sheet</a>
+        <span class="btn" aria-label="Live Draft Day">Live Draft Day: <strong>Sept 21, 2:00 PM ET @ TW</strong></span>
+      </div>
+
+      <div class="notice">Signups close Sept 21 by 1:00 PM ET</div>
+      <div class="countdown" id="countdown" aria-live="polite">Loading countdown…</div>
+    </div>
+  </section>
+
+  <!-- 3 feature cards in a lane -->
+  <section class="lane">
+    <div class="cards cols-3">
+      <div class="card">
+        <h3>🏆 Prize Pool</h3>
+        <div><strong>$5,000 and counting!</strong></div>
+        <div class="muted">TW’s biggest prize ever.</div>
+      </div>
+
+      <div class="card">
+        <h3>🧭 Traditional Format</h3>
+        <div><strong>No Star Limit</strong></div>
+        <div class="muted">Rule of 7 to ensure low-tier playtime.</div>
+      </div>
+
+      <div class="card">
+        <h3>🛰️ Zone Updates</h3>
+        <div>TWD re-opens for nostalgia-stacked games</div>
+        <div class="muted">MMR automated games for all levels.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Season 31 -->
+  <section>
+    <h2 class="section-title">Why Season 31?</h2>
+    <div class="cards cols-4">
+      <div class="card">
+        <h3>📜 Draft Format</h3>
+        <p><strong>Traditional:</strong> No star limit to provide the best quality games, avoiding subjective ratings.</p>
+        <p><strong>Rule of 7:</strong> Returning vets, cross-zoners, and new faces rated 7. Guaranteed playtime — <strong>1 in dueling league</strong>, <strong>2 in basing league</strong>.</p>
+        <p><strong>Playoffs:</strong> No Rule of 7 — may the best survive.</p>
+      </div>
+      <div class="card">
+        <h3>🌟 Legends Return</h3>
+        <p>The most successful captains in TWDT history — <strong>Power</strong> and <strong>Terrorist</strong> — join the fray.</p>
+        <p>Hall-of-famers return. Old rivalries come to life.</p>
+      </div>
+      <div class="card">
+        <h3>🚫 No Free Agency</h3>
+        <p>Replaced by <strong>reserve rosters</strong> of recently active players who missed the draft.</p>
+        <p>No waivers list or borrows. <strong>Sign up now — no second chance this season!</strong></p>
+      </div>
+      <div class="card">
+        <h3>🎁 Massive Rewards</h3>
+        <p>Huge thanks to <strong>Dad</strong> for supporting TW (and Chaos) on this journey.</p>
+        <p>Donation given to a TW dev to re-create pub with automated bots.</p>
+        <p>Multiple prize tournaments since 2020 have kept TW lively, as most of us donate back to the server.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enlist now -->
+  <section>
+    <h2 class="section-title">Enlist Now — Who’s already in?</h2>
+    <div class="cards">
+      <div class="card">
+        <p>Sign-Ups (Google Form): <a href="https://docs.google.com/forms/d/e/1FAIpQLScbm3QmHJCvsUrSTaj1yvOzAbmU7LYPCajq5iuuG-oOibEMxg/viewform" target="_blank" rel="noopener">Open Form</a></p>
+        <p>Live Sign-Ups Sheet: <a href="https://drive.google.com/file/d/11Yj4lAkayHpbawB6i1f_RNJ2fiaDasph/view?usp=drive_link" target="_blank" rel="noopener">Open Live List</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Media & Related -->
+  <section id="media">
+    <h2 class="section-title">Media & Related</h2>
+    <div class="cards cols-3">
+      <div class="card">
+        <h3>🎥 Live Draft Day Cover</h3>
+        <p>Link 1 • Link 2 (YouTube/Twitch)</p>
+      </div>
+      <div class="card">
+        <h3>📺 Streams & Clips</h3>
+        <p>Twitch streams • Game recordings • 30-second clip bots</p>
+      </div>
+      <div class="card">
+        <h3>🔥 Hot or Not & Predictions</h3>
+        <p>Fierce trash talk & love letters @ Trench Rap Wars</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <h3 class="section-title">Game Time Chamber</h3>
+    <p>Link 1 • Link 2 (YouTube league games)</p>
+  </section>
+
+  <!-- Historic Nerdy Analytics -->
+  <section>
+    <h2 class="section-title">Historic Nerdy Analytics — Doctor Ogron <img src="assets/images/koopa.png" alt="Koopa-like sprite" style="height:22px;vertical-align:middle;margin-left:6px;"/></h2>
+    <div class="cards">
+      <div class="card">
+        <p>(Links to Ogron’s posts will appear here.)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section id="community">
+    <h2 class="section-title">Resources</h2>
+    <div class="cards cols-4">
+      <div class="card">
+        <h3>📘 Getting Started</h3>
+        <p>Chaos League hub for reference: <a href="https://subspaceleague.pro/" target="_blank" rel="noopener">subspaceleague.pro</a></p>
+      </div>
+      <div class="card">
+        <h3>👥 Community</h3>
+        <p><a href="https://www.trenchwars.org/" target="_blank" rel="noopener">TW Website</a></p>
+        <p><a href="https://forums.trenchwars.com/" target="_blank" rel="noopener">TW Forums</a></p>
+        <p><a href="https://discord.gg/TZuBFfZr" target="_blank" rel="noopener">TW Discord</a></p>
+      </div>
+      <div class="card">
+        <h3>❤️ Donations</h3>
+        <p>Want to help TW and extend its life?</p>
+        <p><a href="https://www.trenchwars.org/donations/" target="_blank" rel="noopener">Donate to TW</a></p>
+      </div>
+      <div class="card">
+        <h3>🏒 Related League Hubs</h3>
+        <p><a href="https://www.rshl.org/ci/" target="_blank" rel="noopener">HZ Center</a></p>
+        <p><a href="https://www.rshl.blog/league/" target="_blank" rel="noopener">HZ League Blog</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Trench Wars Draft Tournament • Subspace Continuum • Season 31 • 1995–2025
+  </footer>
+</main>
+
+<script>
+  // Hero rotator (5s)
+  const slides = [...document.querySelectorAll('.slide')];
+  let idx = 0;
+  setInterval(()=>{
+    slides[idx].classList.remove('active');
+    idx = (idx + 1) % slides.length;
+    slides[idx].classList.add('active');
+  }, 5000);
+
+  // Countdown to Sept 21, 2025 1:00 PM ET (EDT = UTC-4)
+  const target = new Date(Date.UTC(2025, 8, 21, 17, 0, 0));
+  const cd = document.getElementById('countdown');
+  function tick(){
+    const now = new Date();
+    const diff = target - now;
+    if(diff <= 0){ cd.textContent = "Signups closed."; return; }
+    const s = Math.floor(diff / 1000);
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    cd.textContent = `Time left: ${d}d ${h}h ${m}m ${sec}s`;
+  }
+  tick(); setInterval(tick, 1000);
+
+  // MP3 player
+  const audio = document.getElementById('audio');
+  const play = document.getElementById('play');
+  const trackName = document.getElementById('track-name');
+  trackName.textContent = "Your featured track — add assets/audio/track.mp3";
+  play.addEventListener('click', ()=>{
+    if(audio.paused){ audio.play(); play.textContent = "⏸ Pause"; }
+    else{ audio.pause(); play.textContent = "▶ Play"; }
+  }, false);
+</script>
+
+</body>
+</html>
